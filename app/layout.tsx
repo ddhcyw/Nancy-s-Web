@@ -18,7 +18,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "吳采伃 Nancy Wu｜作品集",
   description:
-    "國立台北教育大學數位科技設計學系 吳采伃 Nancy Wu 的作品集：LINE LIFF／Messaging API 應用、網頁與 App 開發、Unity 遊戲。",
+    "國立中央大學網路學習科技研究所 吳采伃 Nancy Wu 的作品集：LINE LIFF／Messaging API 應用、網頁與 App 開發、Unity 遊戲。",
 };
 
 export default function RootLayout({
