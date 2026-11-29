@@ -26,7 +26,7 @@ export default function Home() {
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-[#FF7EB9] via-[#7AC7FF] to-[#FF7EB9]/80 bg-clip-text text-transparent">
               吳采伃 Nancy Wu
             </h1>
-            <p className="mt-2 text-base sm:text-lg text-[#4B4B4B]">國立中央大學 網路學習科技研究所 碩士班 NCU GILT</p>
+            <p className="mt-2 text-base sm:text-lg text-[#4B4B4B]">國立中央大學 網路學習科技研究所 碩士班 NCU NLT</p>
             <p className="mt-1 text-sm sm:text-base text-[#4B4B4B]/70">國立臺北教育大學 數位科技設計學系 學士 NTUE DTD</p>
             <p className="mt-5 text-[#4B4B4B]/80 leading-relaxed">
               “Creative problem-solver, growth-driven, continuously improving.”
