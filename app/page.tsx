@@ -40,7 +40,7 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-[#FF7EB9] via-[#7AC7FF] to-[#FF7EB9]/80 bg-clip-text text-[#4B4B4B] text-center">
             作品集
           </h2>
-          <p className="mt-2 text-[#4B4B4B]/80 text-center">以下是我近年完成的五個專案。</p>
+          <p className="mt-2 text-[#4B4B4B]/80 text-center">以下是我近年完成的專案，由新到舊排列。</p>
           <PortfolioGrid />
         </div>
       </section>
@@ -58,12 +58,13 @@ export default function Home() {
 }
 
 // ---------- Portfolio ----------
-const projects = [
+const projects: ProjectCardProps[] = [
+  { title: "LINE 風味測驗與個人化推薦（上線準備中）", description: "為酒類品牌打造的 LINE 風味測驗與個人化推薦報告（LIFF Web App）", image: "/images/flavor-quiz.svg", tools: "Next.js, LIFF, LINE Login, LINE Messaging API, Airtable, Make, @vercel/og, Vercel", story: "使用者在 LINE 完成風味測驗後，透過 LIFF 開啟個人化報告。我實作了 LINE ID Token 伺服器端驗證、Messaging API Webhook 簽章驗證與回饋流程、動態生成分享圖、推薦碼與短網址 QR Code 追蹤。因專案尚未上線，暫不公開品牌名稱與原始碼。" },
   { title: "拾悅咖啡廳", description: "咖啡廳網頁設計與實作", image: "/images/cafe.jpg", github: "https://github.com/s111119043/F2E-final", demo: "https://s111119043.github.io/F2E-final/", linkLabel: "查看專案", tools: "HTML, CSS, JavaScript, Firebase, Figma", story: "這是我第一次完整設計一個網站，從排版、色彩到互動效果都親自實作。" },
   { title: "SuiLa 服飾店", description: "服飾店APP設計與實作", image: "/images/suila.png", github: "https://github.com/zhlhu322/mid_5_SuiLa", demo: "https://youtu.be/y_CN40moX8E", linkLabel: "查看Demo", tools: "React Native, JavaScript, Figma", story: "在這個專案中，我和伙伴一起設計版面並轉換為實際可用的APP，讓我更熟悉react native。" },
   { title: "狠狗 Bad Dog", description: "融合生活知識-Unity 2D冒險射擊遊戲", image: "/images/maddog.jpg", github: "https://github.com/zhlhu322/Unity_MadDog", demo: "https://youtu.be/oiCDGnuyhBg", linkLabel: "查看Demo", tools: "Unity, C#, Procreate", story: "從零開始實作2D遊戲，和伙伴一起寫企劃，我完成了主角程式/可互動物件程式/生命值程式。" },
   { title: "Moody Baby", description: "Line Bot-給學生之情緒價值機器人", image: "/images/moodybaby.jpg", github: "https://github.com/ddhcyw/MoodyBaby", demo: "https://youtu.be/GpwoKHT8Z-Y", linkLabel: "查看Demo", tools: "ngrok, LINE Messaging API, Python", story: "學會串接LINE Messaging API，我設計了情緒回饋卡，完成了雙圖文選單和情緒回饋功能。" },
-  { title: "數位奇境 Digital Odyssey(開發中)", description: "Unity 2D教育RPG解謎遊戲", image: "/images/dtdo.png", github: "https://github.com/ddhcyw/DO_test2", demo: "https://www.youtube.com/watch?v=Uj9JFRkuzKY", linkLabel: "查看Demo", tools: "Unity, C#, Procreate, Qwen (Hugging Face), Flask (Python)", story: "和伙伴一起寫企劃，我負責AI助手的系統和場景程式。" },
+  { title: "數位奇境 Digital Odyssey(開發中)", description: "Unity 2D教育RPG解謎遊戲", image: "/images/dtdo.png", github: "https://github.com/ddhcyw/DO_test2", demo: "https://www.youtube.com/watch?v=Uj9JFRkuzKY", linkLabel: "查看Demo", tools: "Unity, C#, Procreate, OpenAI API (GPT-4o mini), Flask (Python)", story: "和伙伴一起寫企劃，我負責AI助手的系統和場景程式。" },
 ];
 
 function PortfolioGrid() {
@@ -80,69 +81,68 @@ interface ProjectCardProps {
   title: string;
   description: string;
   image: string;
-  github: string;
+  github?: string;
   demo?: string;
   tools: string;
   linkLabel?: string;
   story: string;
 }
 
+// 卡片內容全部直接顯示（不靠滑鼠 hover 翻面），手機上也看得到完整說明
 function ProjectCard({ title, description, image, github, demo, tools, linkLabel, story }: ProjectCardProps) {
+  const isSvg = image.endsWith(".svg");
+  const cover = (
+    <Image
+      src={image}
+      alt={title}
+      fill
+      unoptimized={isSvg}
+      className={`object-cover p-4 ${demo ? "cursor-pointer hover:opacity-90 transition-opacity" : ""}`}
+    />
+  );
+
   return (
-    <div className="group perspective">
-      <div className="relative h-80 w-full [transform-style:preserve-3d] transition-transform duration-1000 group-hover:rotate-y-180 rounded-[24px] shadow-lg">
-        {/* 正面 */}
-        <div className="absolute inset-0 bg-white rounded-[24px] border border-[#7AC7FF]/30 overflow-hidden flex flex-col">
-          <div className="relative h-48 w-full">
-            {demo ? (
-              <a href={demo} target="_blank" rel="noreferrer" className="block h-full w-full">
-                <Image src={image} alt={title} fill className="object-cover p-4 cursor-pointer hover:opacity-90 transition-opacity" />
-              </a>
-            ) : (
-              <Image src={image} alt={title} fill className="object-cover p-4" />
-            )}
-          </div>
-          <div className="p-4 flex flex-col justify-between flex-1">
-            <h3 className="text-lg font-bold text-[#4B4B4B]">{title}</h3>
-            <p className="mt-1 text-sm text-[#4B4B4B]/80">{description}</p>
-            <div className="mt-4 text-sm">
-              <p className="font-semibold text-[#FF7EB9]">使用工具：</p>
-              <p>{tools}</p>
-            </div>
-          </div>
+    <article className="flex flex-col bg-white rounded-[24px] border border-[#7AC7FF]/30 overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-1">
+      <div className="relative h-48 w-full">
+        {demo ? (
+          <a href={demo} target="_blank" rel="noreferrer" className="block h-full w-full" aria-label={`${title} Demo`}>
+            {cover}
+          </a>
+        ) : (
+          cover
+        )}
+      </div>
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="text-lg font-bold text-[#4B4B4B]">{title}</h3>
+        <p className="mt-1 text-sm text-[#4B4B4B]/80">{description}</p>
+        <p className="mt-3 text-sm text-[#4B4B4B] leading-relaxed">{story}</p>
+        <div className="mt-4 text-sm">
+          <p className="font-semibold text-[#FF7EB9]">使用工具：</p>
+          <p className="text-[#4B4B4B]/90">{tools}</p>
         </div>
-
-        {/* 背面 */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 bg-white rounded-[24px] border border-[#7AC7FF]/30 p-6 flex flex-col justify-between">
-          <div>
-            <h3 className="text-lg font-bold text-[#4B4B4B]">{title}</h3>
-            <p className="mt-2 text-sm text-[#4B4B4B]/80">{story}</p>
-          </div>
-          <div className="mt-4 flex justify-end gap-2">
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-[#696969] text-white hover:scale-105 transition-all"
-            >
-              <Image
-                src="/images/github-mark.png"
-                alt="GitHub"
-                width={16}
-                height={16}
-                className="invert"
-              />
-            </a>
-
+        {(github || demo) && (
+          <div className="mt-auto pt-4 flex justify-end gap-2">
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${title} GitHub`}
+                className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-full bg-[#696969] text-white hover:scale-105 transition-all"
+              >
+                <Image src="/images/github-mark.png" alt="" width={16} height={16} className="invert" />
+                GitHub
+              </a>
+            )}
             {demo && (
               <a href={demo} target="_blank" rel="noreferrer" className="text-sm px-3 py-1.5 rounded-full bg-gradient-to-r from-[#7AC7FF] via-[#FF7EB9]/80 to-[#7AC7FF] text-white hover:scale-105 transition-all">
                 {linkLabel || "查看 Demo"}
               </a>
             )}
           </div>
-        </div>
+        )}
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -233,37 +233,39 @@ function InterestCard({ image, title, description, index }: InterestCardProps) {
 }
 
 // ---------- Contact ----------
+// 填入你的 Email 後，聯絡區就會顯示「寄信給我」按鈕；留空則不顯示
+const CONTACT_EMAIL = "ddhcyw@gmail.com";
+const GITHUB_URL = "https://github.com/ddhcyw";
+
 function ContactSection() {
   return (
     <section id="contact" className="py-16 bg-[#F0F8FF]">
       <div className="mx-auto max-w-3xl px-6">
         <h2 className="text-2xl sm:text-3xl font-bold text-[#4B4B4B] tracking-tight text-center">聯絡我</h2>
-        <p className="mt-2 text-[#4B4B4B]/80 text-center">歡迎透過表單或社群與我聯繫</p>
-        <form className="mt-6 grid grid-cols-1 gap-4">
-          <div>
-            <label className="block text-sm text-[#4B4B4B]">名字</label>
-            <input type="text" placeholder="你的名字" className="mt-1 w-full rounded-md border border-[#7AC7FF]/30 px-3 py-2 outline-none focus:ring-2 focus:ring-[#7AC7FF]/50" />
-          </div>
-          <div>
-            <label className="block text-sm text-[#4B4B4B]">Email</label>
-            <input type="email" placeholder="you@example.com" className="mt-1 w-full rounded-md border border-[#7AC7FF]/30 px-3 py-2 outline-none focus:ring-2 focus:ring-[#7AC7FF]/50" />
-          </div>
-          <div>
-            <label className="block text-sm text-[#4B4B4B]">訊息</label>
-            <textarea placeholder="想說的話" rows={5} className="mt-1 w-full rounded-md border border-[#7AC7FF]/30 px-3 py-2 outline-none focus:ring-2 focus:ring-[#7AC7FF]/50" />
-          </div>
-          <div>
-          <button 
-            type="button" 
-            className="inline-flex items-center rounded-md bg-[#99BBFF] text-white px-4 py-2 text-sm hover:scale-105 transition-all"
+        <p className="mt-2 text-[#4B4B4B]/80 text-center">歡迎透過 Email 或社群與我聯繫</p>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {CONTACT_EMAIL && (
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center rounded-full bg-[#99BBFF] text-white px-5 py-2 text-sm hover:scale-105 transition-all"
+            >
+              寄信給我：{CONTACT_EMAIL}
+            </a>
+          )}
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#696969] text-white px-5 py-2 text-sm hover:scale-105 transition-all"
           >
-            送出
-          </button>
-          </div>
-        </form>
-        
+            <Image src="/images/github-mark.png" alt="" width={16} height={16} className="invert" />
+            github.com/ddhcyw
+          </a>
+        </div>
+
         {/* Social Media Links */}
-        <div className="mt-8 flex justify-end gap-6">
+        <div className="mt-8 flex justify-center gap-6">
           <a 
             href="https://www.instagram.com/ddhcyw" 
             target="_blank" 
