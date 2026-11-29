@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#3a2f1c"/>
+      <stop offset="100%" stop-color="#0d0d0d"/>
+    </radialGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8b86a"/>
+      <stop offset="100%" stop-color="#9c5a1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#glow)"/>
+  <!-- flavour map -->
+  <g opacity="0.35" stroke="#e8dcb8" stroke-width="1">
+    <line x1="400" y1="70" x2="400" y2="330"/>
+    <line x1="270" y1="200" x2="530" y2="200"/>
+    <circle cx="400" cy="200" r="120" fill="none"/>
+  </g>
+  <!-- glass -->
+  <path d="M365 140 L435 140 L428 228 Q400 250 372 228 Z" fill="none" stroke="#e8dcb8" stroke-width="3"/>
+  <path d="M369 185 L431 185 L428 228 Q400 250 372 228 Z" fill="url(#liquid)"/>
+  <line x1="400" y1="245" x2="400" y2="275" stroke="#e8dcb8" stroke-width="3"/>
+  <line x1="378" y1="276" x2="422" y2="276" stroke="#e8dcb8" stroke-width="3" stroke-linecap="round"/>
+  <text x="400" y="395" fill="#e8dcb8" font-family="serif" font-size="40" text-anchor="middle" letter-spacing="4">Flavor Quiz × LINE</text>
+  <text x="400" y="432" fill="#e8dcb8" opacity="0.7" font-family="sans-serif" font-size="16" text-anchor="middle" letter-spacing="2">風味測驗 × 個人化推薦報告</text>
+</svg>
